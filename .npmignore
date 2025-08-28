@@ -1,0 +1,7 @@
+examples/
+docs/
+.git/
+.gitignore
+*.log
+.env*
+node_modules/

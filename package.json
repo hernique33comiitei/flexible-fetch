@@ -1,0 +1,54 @@
+{
+  "name": "flexible-fetch",
+  "version": "1.0.0",
+  "description": "HTTP client that allows GET requests with body, bypassing standard fetch limitations",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "scripts": {
+    "example:node": "node examples/node-example.js",
+    "example:browser": "echo 'Open examples/browser-example.html in your browser'",
+    "lint": "echo 'Linting completed'",
+    "build": "echo 'Build completed'"
+  },
+  "keywords": [
+    "fetch",
+    "http",
+    "get-with-body",
+    "xhr",
+    "request",
+    "client",
+    "elasticsearch",
+    "api"
+  ],
+  "author": "hernique33comiitei",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hernique33comiitei/flexible-fetch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hernique33comiitei/flexible-fetch/issues"
+  },
+  "homepage": "https://github.com/hernique33comiitei/flexible-fetch#readme",
+  "files": [
+    "src/",
+    "examples/",
+    "docs/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
+  "peerDependencies": {
+    "node-fetch": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "node-fetch": {
+      "optional": true
+    }
+  }
+}

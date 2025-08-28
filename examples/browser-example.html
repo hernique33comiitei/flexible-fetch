@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flexible Fetch Browser Example</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .example { margin: 20px 0; padding: 20px; border: 1px solid #ddd; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        pre { background: #f5f5f5; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Flexible Fetch Browser Examples</h1>
+    
+    <div class="example">
+        <h3>Example 1: Global Patch</h3>
+        <button onclick="example1()">Test Global Patch</button>
+        <pre id="result1"></pre>
+    </div>
+    
+    <div class="example">
+        <h3>Example 2: HttpClient</h3>
+        <button onclick="example2()">Test HttpClient</button>
+        <pre id="result2"></pre>
+    </div>
+    
+    <div class="example">
+        <h3>Example 3: FlexibleHttp</h3>
+        <button onclick="example3()">Test FlexibleHttp</button>
+        <pre id="result3"></pre>
+    </div>
+
+    <script src="../src/index.js"></script>
+    <script>
+        function example1() {
+            const result = document.getElementById('result1');
+            result.textContent = 'Testing...';
+            
+            FlexibleFetch.enableGetWithBody();
+            
+            fetch('https://httpbin.org/anything', {
+                method: 'GET',
+                body: JSON.stringify({ message: 'Hello from browser GET with body!' }),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                result.textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(error => {
+                result.textContent = 'Error: ' + error.message;
+            });
+        }
+        
+        function example2() {
+            const result = document.getElementById('result2');
+            result.textContent = 'Testing...';
+            
+            const client = new FlexibleFetch.HttpClient({
+                baseURL: 'https://httpbin.org'
+            });
+            
+            client.get('/anything', { browser: true, timestamp: Date.now() })
+            .then(response => response.json())
+            .then(data => {
+                result.textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(error => {
+                result.textContent = 'Error: ' + error.message;
+            });
+        }
+        
+        function example3() {
+            const result = document.getElementById('result3');
+            result.textContent = 'Testing...';
+            
+            const http = new FlexibleFetch.FlexibleHttp({
+                timeout: 5000
+            });
+            
+            http.addRequestInterceptor(async (config) => {
+                console.log('Request interceptor:', config);
+                return config;
+            });
+            
+            http.get('https://httpbin.org/anything', { 
+                advanced: true, 
+                features: ['interceptors', 'retries', 'timeout'] 
+            })
+            .then(response => response.json())
+            .then(data => {
+                result.textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(error => {
+                result.textContent = 'Error: ' + error.message;
+            });
+        }
+    </script>
+</body>
+</html>
